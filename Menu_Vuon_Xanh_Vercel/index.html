@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173d29">
+  <meta name="description" content="Thực đơn Quán Ăn Vườn Xanh, Bờ kè Hàng Bàng, Long Tuyền, Cần Thơ.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Menu Vườn Xanh">
+  <meta property="og:title" content="Thực đơn | Quán Ăn Vườn Xanh">
+  <meta property="og:description" content="Xem thực đơn Quán Ăn Vườn Xanh tại Long Tuyền, Cần Thơ.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/01-bia.webp">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Thực đơn | Quán Ăn Vườn Xanh</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #173d29;
+      --green-2: #285c40;
+      --cream: #f4f1e8;
+      --paper: #fffdf8;
+      --gold: #d9ad63;
+      --ink: #203127;
+      --muted: #68756d;
+      --line: #dedfd6;
+      --shadow: 0 12px 34px rgba(25, 48, 35, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    .hero {
+      position: relative;
+      min-height: 270px;
+      overflow: hidden;
+      background: var(--green);
+      color: #fff;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12, 43, 27, .96) 0%, rgba(12, 43, 27, .82) 48%, rgba(12, 43, 27, .18) 100%);
+    }
+    .hero-cover {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 58%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: .78;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      min-height: 270px;
+      margin: auto;
+      padding: 38px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #e9d39f;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 520px;
+      margin: 0;
+      font: 700 clamp(34px, 7vw, 58px)/.98 Georgia, "Times New Roman", serif;
+      letter-spacing: -.025em;
+    }
+    .hero-address { margin: 14px 0 19px; color: #edf3ec; }
+    .hero-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    .utility-button {
+      min-height: 44px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 999px;
+      background: rgba(23,61,41,.45);
+      color: #fff;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    #install-button { display: none; }
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 9px 16px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .button-primary { background: var(--gold); color: #243025; }
+    .button-secondary { border: 1px solid rgba(255,255,255,.65); color: #fff; }
+    .category-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 253, 248, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .category-scroll {
+      max-width: 1120px;
+      margin: auto;
+      padding: 10px 18px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .category-scroll::-webkit-scrollbar { display: none; }
+    .category-scroll a {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border: 1px solid #cbd3ca;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--green);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    main { max-width: 1120px; margin: auto; padding: 28px 18px 58px; }
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+    .intro h2 {
+      margin: 0 0 3px;
+      color: var(--green);
+      font: 700 30px/1.1 Georgia, "Times New Roman", serif;
+    }
+    .intro p { margin: 0; color: var(--muted); }
+    .zoom-tip { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    section { scroll-margin-top: 76px; margin-top: 34px; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      color: var(--green);
+      font: 700 25px/1.15 Georgia, "Times New Roman", serif;
+    }
+    .section-heading::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: #ccd2c8;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .menu-card {
+      overflow: hidden;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .menu-card button {
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .menu-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #e8e8df;
+    }
+    .menu-card figcaption {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      font-weight: 780;
+    }
+    .menu-card figcaption span:last-child { color: var(--muted); font-size: 12px; }
+    .lightbox {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      border: 0;
+      padding: 0;
+      background: rgba(9, 19, 13, .97);
+    }
+    .lightbox::backdrop { background: rgba(9, 19, 13, .97); }
+    .lightbox-inner {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 52px 1fr;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      color: #fff;
+      font-weight: 700;
+    }
+    .lightbox-close {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      background: transparent;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+    }
+    .lightbox img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    footer {
+      padding: 28px 18px calc(86px + env(safe-area-inset-bottom));
+      background: var(--green);
+      color: #fff;
+      text-align: center;
+    }
+    footer strong { font: 700 22px Georgia, "Times New Roman", serif; }
+    footer p { margin: 5px 0; color: #dce8df; }
+    footer a { color: #fff; }
+    .mobile-call {
+      position: fixed;
+      z-index: 30;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      min-height: 54px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      background: var(--gold);
+      color: #1e3024;
+      box-shadow: 0 8px 26px rgba(10, 28, 17, .28);
+      text-decoration: none;
+      font-weight: 850;
+    }
+    :focus-visible { outline: 3px solid #e6b861; outline-offset: 3px; }
+    @media (max-width: 780px) {
+      html { scroll-padding-top: 68px; }
+      .hero { min-height: 280px; }
+      .hero::after { background: linear-gradient(90deg, rgba(12,43,27,.96), rgba(12,43,27,.66)); }
+      .hero-cover { width: 62%; opacity: .55; }
+      .hero-inner { min-height: 280px; padding: 28px 18px 26px; }
+      .hero h1 { max-width: 330px; font-size: 39px; }
+      .hero-address { max-width: 270px; font-size: 14px; }
+      .category-scroll { padding: 9px 12px; }
+      main { padding: 22px 12px 44px; }
+      .intro { grid-template-columns: 1fr; gap: 4px; }
+      .intro h2 { font-size: 27px; }
+      .zoom-tip { display: none; }
+      section { margin-top: 28px; scroll-margin-top: 68px; }
+      .section-heading h2 { font-size: 23px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .menu-card { border-radius: 12px; }
+      .menu-card figcaption { min-height: 48px; padding: 8px 9px; font-size: 13px; }
+      .menu-card figcaption span:last-child { display: none; }
+      .mobile-call { display: flex; }
+    }
+    @media (max-width: 390px) {
+      .hero h1 { font-size: 35px; }
+      .hero-actions .button-secondary { display: none; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-cover" src="images/01-bia.webp" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="eyebrow">Quán ăn · Cần Thơ</p>
+      <h1>Vườn Xanh</h1>
+      <p class="hero-address">Bờ kè Hàng Bàng, Long Tuyền, Cần Thơ</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="tel:0901819668">Gọi đặt bàn</a>
+        <a class="button button-secondary" href="#thuc-don">Xem thực đơn</a>
+        <button class="utility-button" id="share-button" type="button">Chia sẻ</button>
+        <button class="utility-button" id="install-button" type="button">Cài đặt</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-nav" aria-label="Nhóm món">
+    <div class="category-scroll">
+      <a href="#mon-khai-vi">Khai vị &amp; dân dã</a>
+      <a href="#mon-thit">Heo · bò · gà · vịt</a>
+      <a href="#mon-ca">Cá &amp; đồng quê</a>
+      <a href="#mon-lau-com-mi">Lẩu · cơm · mì</a>
+    </div>
+  </nav>
+
+  <main id="thuc-don">
+    <div class="intro">
+      <div>
+        <h2>Thực đơn hôm nay</h2>
+        <p>Chọn nhóm món hoặc chạm ảnh để xem rõ.</p>
+      </div>
+      <div class="zoom-tip">Chạm ảnh để xem toàn màn hình</div>
+    </div>
+
+    <section id="mon-khai-vi">
+      <div class="section-heading"><h2>Khai vị &amp; món dân dã</h2></div>
+      <div class="menu-grid">
+        <figure class="menu-card"><button type="button" data-full="images/02-khai-vi.webp" data-title="Khai vị"><img src="images/02-khai-vi.webp" alt="Khai vị" loading="lazy"></button><figcaption><span>Khai vị</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/03-dan-da.webp" data-title="Món dân dã miền Tây"><img src="images/03-dan-da.webp" alt="Món dân dã miền Tây" loading="lazy"></button><figcaption><span>Món dân dã miền Tây</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/04-kho.webp" data-title="Các món khô"><img src="images/04-kho.webp" alt="Các món khô" loading="lazy"></button><figcaption><span>Các món khô</span><span>Xem ảnh ↗</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="mon-thit">
+      <div class="section-heading"><h2>Heo, bò, gà, vịt</h2></div>
+      <div class="menu-grid">
+        <figure class="menu-card"><button type="button" data-full="images/05-heo.webp" data-title="Heo"><img src="images/05-heo.webp" alt="Heo" loading="lazy"></button><figcaption><span>Heo</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/06-bo.webp" data-title="Bò"><img src="images/06-bo.webp" alt="Bò" loading="lazy"></button><figcaption><span>Bò</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/07-ga.webp" data-title="Gà tre &amp; gà đen"><img src="images/07-ga.webp" alt="Gà tre và gà đen" loading="lazy"></button><figcaption><span>Gà tre &amp; gà đen</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/08-vit.webp" data-title="Vịt xiêm"><img src="images/08-vit.webp" alt="Vịt xiêm" loading="lazy"></button><figcaption><span>Vịt xiêm</span><span>Xem ảnh ↗</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="mon-ca">
+      <div class="section-heading"><h2>Cá &amp; đặc sản đồng quê</h2></div>
+      <div class="menu-grid">
+        <figure class="menu-card"><button type="button" data-full="images/09-ca-loc.webp" data-title="Cá lóc"><img src="images/09-ca-loc.webp" alt="Cá lóc" loading="lazy"></button><figcaption><span>Cá lóc</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/10-ca-ro.webp" data-title="Cá rô, cá chạch đồng &amp; lẩu"><img src="images/10-ca-ro.webp" alt="Cá rô, cá chạch đồng và lẩu" loading="lazy"></button><figcaption><span>Cá rô &amp; cá chạch đồng</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/11-ca-khac.webp" data-title="Cá tai tượng, cá he &amp; chả cá thác lác"><img src="images/11-ca-khac.webp" alt="Cá tai tượng, cá he và chả cá thác lác" loading="lazy"></button><figcaption><span>Cá tai tượng &amp; cá he</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/12-luon.webp" data-title="Lươn"><img src="images/12-luon.webp" alt="Lươn" loading="lazy"></button><figcaption><span>Lươn</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/13-ech.webp" data-title="Ếch"><img src="images/13-ech.webp" alt="Ếch" loading="lazy"></button><figcaption><span>Ếch</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/14-chuot.webp" data-title="Chuột"><img src="images/14-chuot.webp" alt="Chuột" loading="lazy"></button><figcaption><span>Chuột</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/15-oc.webp" data-title="Ốc bươu"><img src="images/15-oc.webp" alt="Ốc bươu" loading="lazy"></button><figcaption><span>Ốc bươu</span><span>Xem ảnh ↗</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="mon-lau-com-mi">
+      <div class="section-heading"><h2>Lẩu, cơm &amp; mì</h2></div>
+      <div class="menu-grid">
+        <figure class="menu-card"><button type="button" data-full="images/16-lau.webp" data-title="Lẩu"><img src="images/16-lau.webp" alt="Lẩu" loading="lazy"></button><figcaption><span>Lẩu</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/17-com.webp" data-title="Cơm"><img src="images/17-com.webp" alt="Cơm" loading="lazy"></button><figcaption><span>Cơm</span><span>Xem ảnh ↗</span></figcaption></figure>
+        <figure class="menu-card"><button type="button" data-full="images/18-mi.webp" data-title="Mì"><img src="images/18-mi.webp" alt="Mì" loading="lazy"></button><figcaption><span>Mì</span><span>Xem ảnh ↗</span></figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Quán Ăn Vườn Xanh</strong>
+    <p>Bờ kè Hàng Bàng, Long Tuyền, Cần Thơ</p>
+    <p><a href="tel:0901819668">090 181 9668</a></p>
+  </footer>
+
+  <a class="mobile-call" href="tel:0901819668">Gọi quán · 090 181 9668</a>
+
+  <dialog class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title"></span>
+        <button class="lightbox-close" type="button" aria-label="Đóng">×</button>
+      </div>
+      <img id="lightbox-image" alt="">
+    </div>
+  </dialog>
+
+  <script>
+    let deferredInstallPrompt;
+    const installButton = document.querySelector("#install-button");
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.style.display = "inline-block";
+    });
+    installButton.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.style.display = "none";
+    });
+    window.addEventListener("appinstalled", () => { installButton.style.display = "none"; });
+
+    document.querySelector("#share-button").addEventListener("click", async () => {
+      const shareData = { title: document.title, text: "Thực đơn Quán Ăn Vườn Xanh", url: location.href };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(location.href);
+          document.querySelector("#share-button").textContent = "Đã sao chép";
+        } else window.prompt("Sao chép liên kết:", location.href);
+      } catch (error) {
+        if (error.name !== "AbortError") window.prompt("Sao chép liên kết:", location.href);
+      }
+    });
+
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImage = document.querySelector("#lightbox-image");
+    const lightboxTitle = document.querySelector("#lightbox-title");
+    document.querySelectorAll("[data-full]").forEach((button) => {
+      button.addEventListener("click", () => {
+        lightboxImage.src = button.dataset.full;
+        lightboxImage.alt = button.dataset.title;
+        lightboxTitle.textContent = button.dataset.title;
+        lightbox.showModal();
+      });
+    });
+    document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

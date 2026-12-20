@@ -36,7 +36,23 @@ Bản xuất giữ nguyên toàn bộ HTML/CSS của trang đã tạo và 18 ả
 Từ thư mục dự án:
 
 ```bash
-python3 -m http.server 8080 --directory public
+npm install
+npm run dev
 ```
 
-Sau đó mở `http://localhost:8080`. Khi truy cập qua localhost hoặc HTTPS, trang có thể dùng tính năng chia sẻ, cài đặt PWA (nếu trình duyệt hỗ trợ) và lưu tài nguyên để xem lại khi mạng không ổn định. Dùng `http://localhost` thay vì mở trực tiếp `index.html` để service worker hoạt động đúng.
+Sau đó mở địa chỉ được Vite hiển thị (thường là `http://localhost:5173`). Để tạo bản production:
+
+```bash
+npm run build
+npm run preview
+```
+
+Khi truy cập qua localhost hoặc HTTPS, trang có thể dùng tính năng chia sẻ, cài đặt PWA (nếu trình duyệt hỗ trợ) và lưu tài nguyên để xem lại khi mạng không ổn định.
+
+## Cấu hình Vercel
+
+- Framework Preset: `Vite`
+- Root Directory: `Menu_Vuon_Xanh_Vercel`
+- Install Command: `npm install`
+- Build Command: `npm run build`
+- Output Directory: `dist`
