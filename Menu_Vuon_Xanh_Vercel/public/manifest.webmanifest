@@ -1,0 +1,19 @@
+{
+  "name": "Thực đơn Quán Ăn Vườn Xanh",
+  "short_name": "Menu Vườn Xanh",
+  "description": "Thực đơn Quán Ăn Vườn Xanh, Long Tuyền, Cần Thơ",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#173d29",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

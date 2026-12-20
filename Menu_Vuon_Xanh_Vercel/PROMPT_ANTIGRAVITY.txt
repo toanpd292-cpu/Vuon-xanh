@@ -1,0 +1,10 @@
+Hãy mở dự án Menu Vườn Xanh này và kiểm tra toàn bộ mã nguồn. Website là HTML/CSS tĩnh trong public/index.html, gồm 18 ảnh menu nguyên bản trong public/images/ và vercel.json cấu hình outputDirectory là public.
+
+Yêu cầu:
+- Giữ nguyên 18 ảnh gốc, đúng tên món, giá bán và thứ tự đã phân nhóm.
+- Không tự tạo ảnh món mới, không thay đổi thông tin liên hệ.
+- Tối ưu đọc menu trên điện thoại, nút điều hướng và mở ảnh đầy đủ.
+- Không thêm framework hoặc backend nếu không thực sự cần.
+- Kiểm tra mọi đường dẫn ảnh và anchor đều hoạt động, thử giao diện mobile và desktop.
+- Chuẩn bị deploy lên Vercel dạng static site, Framework Other, Output Directory public.
+- Sau khi có URL production chính thức, tạo QR tĩnh trỏ đúng URL và kiểm tra quét QR. Không dùng URL preview hoặc URL ChatGPT Sites cũ.
